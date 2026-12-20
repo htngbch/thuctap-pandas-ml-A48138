@@ -1,0 +1,102 @@
+=== 1. KIEM TRA CHAT LUONG DU LIEU ===
+So dong, so cot: (512, 8)
+
+Kieu du lieu cac cot:
+ma_don                        str
+tuoi                        int64
+thu_nhap_trieu            float64
+so_lan_mua_truoc            int64
+thoi_gian_xem_phut        float64
+gia_tri_gio_hang_nghin    float64
+khu_vuc                       str
+da_mua                      int64
+
+So gia tri thieu theo cot:
+thu_nhap_trieu        26
+thoi_gian_xem_phut    20
+khu_vuc               15
+
+So dong trung lap: 12
+
+Thong ke mo ta (truoc khi lam sach):
+         tuoi  thu_nhap_trieu  so_lan_mua_truoc  thoi_gian_xem_phut  gia_tri_gio_hang_nghin
+count  512.00          486.00            512.00              492.00                  512.00
+mean    41.58           17.90              2.05               11.61                  907.55
+std     17.05           26.45              1.43                6.51                  294.38
+min     18.00            4.00              0.00                0.70                  100.00
+25%     30.00           11.60              1.00                6.48                  711.75
+50%     40.00           15.20              2.00               11.00                  913.00
+75%     52.00           18.40              3.00               15.40                 1114.00
+max    150.00          250.00              9.00               39.90                 1718.00
+
+=== 2. LAM SACH DU LIEU ===
+Xoa dong trung lap: 512 -> 500 dong
+Cac gia tri khu_vuc sau chuan hoa: ['Da Nang', 'Ha Noi', 'Hai Phong', 'Ho Chi Minh']
+Da cat ngoai lai (IQR) cho cot: tuoi, thu_nhap_trieu
+Dien thieu cot thu_nhap_trieu bang trung vi = 15.30
+Dien thieu cot thoi_gian_xem_phut bang trung vi = 11.00
+Dien thieu cot khu_vuc bang gia tri xuat hien nhieu nhat = Ho Chi Minh
+
+Sau lam sach: so gia tri thieu = 0 | so dong = 500
+Thong ke mo ta (sau lam sach):
+         tuoi  thu_nhap_trieu  so_lan_mua_truoc  thoi_gian_xem_phut  gia_tri_gio_hang_nghin
+count  500.00          500.00            500.00              500.00                  500.00
+mean    40.89           15.24              2.03               11.61                  910.94
+std     13.82            5.06              1.43                6.39                  292.24
+min     18.00            4.00              0.00                0.70                  100.00
+25%     30.00           11.70              1.00                6.78                  711.75
+50%     40.00           15.30              2.00               11.00                  915.50
+75%     52.00           18.30              3.00               15.22                 1115.00
+max     85.00           28.85              9.00               39.90                 1718.00
+
+=== 3. PHAN TICH KHAM PHA ===
+Ty le mua hang chung: 41.4%
+
+Ty le mua theo khu vuc:
+             so_don  ty_le_mua
+khu_vuc                       
+Da Nang          70      0.357
+Ha Noi          156      0.417
+Hai Phong        69      0.348
+Ho Chi Minh     205      0.454
+
+He so tuong quan cac bien voi 'da_mua':
+tuoi                      0.082
+thu_nhap_trieu            0.044
+so_lan_mua_truoc          0.264
+thoi_gian_xem_phut        0.192
+gia_tri_gio_hang_nghin    0.025
+
+=== 4. XAY DUNG VA DANH GIA MO HINH ===
+Tap huan luyen: 400 dong | Tap kiem tra: 100 dong
+
+--- Hoi quy Logistic ---
+Do chinh xac (accuracy) tren tap kiem tra: 0.670
+Ma tran nham lan [[TN, FP], [FN, TP]]:
+[[50  9]
+ [24 17]]
+              precision    recall  f1-score   support
+
+           0      0.676     0.847     0.752        59
+           1      0.654     0.415     0.507        41
+
+    accuracy                          0.670       100
+   macro avg      0.665     0.631     0.630       100
+weighted avg      0.667     0.670     0.652       100
+
+
+--- Cay quyet dinh (max_depth=4) ---
+Do chinh xac (accuracy) tren tap kiem tra: 0.560
+Ma tran nham lan [[TN, FP], [FN, TP]]:
+[[40 19]
+ [25 16]]
+              precision    recall  f1-score   support
+
+           0      0.615     0.678     0.645        59
+           1      0.457     0.390     0.421        41
+
+    accuracy                          0.560       100
+   macro avg      0.536     0.534     0.533       100
+weighted avg      0.551     0.560     0.553       100
+
+Moc so sanh (luon doan lop da so): 0.590
